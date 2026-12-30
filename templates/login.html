@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeTrack - Student Login</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #10172f, #28245c, #164b68);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .login {
+        background: rgba(255, 255, 255, 0.97);
+        padding: 40px;
+        width: 360px;
+        border-radius: 18px;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #29265f;
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        text-align: center;
+        color: #555;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        margin: 12px 0;
+        border: 1px solid #ccd2e0;
+        border-radius: 8px;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #6254d9;
+        box-shadow: 0 0 6px #aaa0ff;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 12px;
+        background: linear-gradient(90deg, #5145bd, #168eae);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px #aaa;
+    }
+</style>
+
+</head>
+
+<body>
+
+    <div class="login">
+
+        <h2>CodeTrack</h2>
+        <p style="text-align:center;">Student Login</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="email" name="email"
+                   placeholder="Enter Email" required>
+
+            <input type="password" name="password"
+                   placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

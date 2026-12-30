@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeTrack - Assessment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #10172f, #28245c, #164b68);
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 750px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #0005;
+        }
+
+        h1 {
+            text-align: center;
+            color: #29265f;
+        }
+
+        h2 {
+            color: #29265f;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+        }
+
+        .question {
+            margin: 25px 0;
+            padding: 18px;
+            background: #f4f3ff;
+            border-radius: 10px;
+        }
+
+        .question p {
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #5145bd, #168eae);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            text-align: center;
+            padding: 20px;
+            background: #e9f8f5;
+            border-radius: 12px;
+        }
+
+        pre {
+            background: #171b35;
+            color: #65e6ff;
+            padding: 18px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        #game_result {
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CodeTrack Programming Assessment</h1>
+    <p class="subtitle">Test your programming knowledge!</p>
+
+    {% if submitted %}
+
+        <div class="result">
+            <h2>Assessment Completed!</h2>
+            <h2>Your Score: {{ score }} / 10</h2>
+            <p>Thank you for completing the assessment.</p>
+        </div>
+
+    {% else %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="question">
+            <p>1. Which language is used in Django?</p>
+            <label><input type="radio" name="q1" value="Java" required> Java</label>
+            <label><input type="radio" name="q1" value="Python"> Python</label>
+            <label><input type="radio" name="q1" value="C++"> C++</label>
+        </div>
+
+        <div class="question">
+            <p>2. Which keyword defines a function in Python?</p>
+            <label><input type="radio" name="q2" value="function" required> function</label>
+            <label><input type="radio" name="q2" value="def"> def</label>
+            <label><input type="radio" name="q2" value="define"> define</label>
+        </div>
+
+        <div class="question">
+            <p>3. Which database is used by default in Django?</p>
+            <label><input type="radio" name="q3" value="MongoDB" required> MongoDB</label>
+            <label><input type="radio" name="q3" value="SQLite"> SQLite</label>
+            <label><input type="radio" name="q3" value="Oracle"> Oracle</label>
+        </div>
+
+        <div class="question">
+            <p>4. Which symbol is used for comments in Python?</p>
+            <label><input type="radio" name="q4" value="//" required> //</label>
+            <label><input type="radio" name="q4" value="#"> #</label>
+            <label><input type="radio" name="q4" value="/*"> /*</label>
+        </div>
+
+        <div class="question">
+            <p>5. Which data type stores True or False?</p>
+            <label><input type="radio" name="q5" value="String" required> String</label>
+            <label><input type="radio" name="q5" value="Boolean"> Boolean</label>
+            <label><input type="radio" name="q5" value="List"> List</label>
+        </div>
+
+        <div class="question">
+            <p>6. Which operator is used for multiplication?</p>
+            <label><input type="radio" name="q6" value="+"> +</label>
+            <label><input type="radio" name="q6" value="*" required> *</label>
+            <label><input type="radio" name="q6" value="%"> %</label>
+        </div>
+
+        <div class="question">
+            <p>7. Which method adds an item to a Python list?</p>
+            <label><input type="radio" name="q7" value="insert()" required> insert()</label>
+            <label><input type="radio" name="q7" value="append()"> append()</label>
+            <label><input type="radio" name="q7" value="add()"> add()</label>
+        </div>
+
+        <div class="question">
+            <p>8. What does HTML stand for?</p>
+            <label><input type="radio" name="q8" value="Hyper Text Markup Language" required> Hyper Text Markup Language</label>
+            <label><input type="radio" name="q8" value="High Text Machine Language"> High Text Machine Language</label>
+            <label><input type="radio" name="q8" value="Home Tool Markup Language"> Home Tool Markup Language</label>
+        </div>
+
+        <div class="question">
+            <p>9. Which command starts the Django development server?</p>
+            <label><input type="radio" name="q9" value="python manage.py runserver" required> python manage.py runserver</label>
+            <label><input type="radio" name="q9" value="python start"> python start</label>
+            <label><input type="radio" name="q9" value="django run"> django run</label>
+        </div>
+
+        <div class="question">
+            <p>10. Which Python statement is used for decision-making?</p>
+            <label><input type="radio" name="q10" value="for" required> for</label>
+            <label><input type="radio" name="q10" value="if"> if</label>
+            <label><input type="radio" name="q10" value="while"> while</label>
+        </div>
+
+        <button type="submit">Submit Assessment</button>
+
+    </form>
+
+    {% endif %}
+
+</div>
+
+<script>
+    function checkGame() {
+
+        let answer = document.querySelector(
+            'input[name="game_answer"]:checked'
+        );
+
+        let result = document.getElementById("game_result");
+
+        if (!answer) {
+            result.innerHTML = "Please select an answer!";
+        }
+        else if (answer.value === "11") {
+            result.innerHTML = "🎉 Correct! Great job!";
+            result.style.color = "green";
+        }
+        else {
+            result.innerHTML = "❌ Incorrect! Try again.";
+            result.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>

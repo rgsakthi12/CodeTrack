@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeTrack - Programming Game</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #10172f, #28245c, #164b68);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #0005;
+        }
+
+        h1 {
+            text-align: center;
+            color: #29265f;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+        }
+
+        .progress {
+            background: #ddd;
+            height: 12px;
+            border-radius: 20px;
+            margin: 25px 0;
+        }
+
+        #progressBar {
+            background: linear-gradient(90deg, #5145bd, #168eae);
+            height: 12px;
+            width: 0%;
+            border-radius: 20px;
+        }
+
+        .level {
+            background: #f4f3ff;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .level h2 {
+            color: #5145bd;
+        }
+
+        .question {
+            font-size: 19px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        label {
+            display: block;
+            padding: 13px;
+            margin: 12px 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        label:hover {
+            background: #e9e6ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #5145bd, #168eae);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #feedback {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        #score {
+            text-align: center;
+            color: #5145bd;
+            font-weight: bold;
+        }
+
+        .home {
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            color: #5145bd;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎮 CodeTrack Practice Arena</h1>
+
+    <p class="subtitle">
+        Learn Computer Science through fun challenges!
+    </p>
+
+    <h3 id="levelTitle"></h3>
+
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+
+    <div class="level">
+
+        <h2 id="topic"></h2>
+
+        <p class="question" id="question"></p>
+
+        <div id="options"></div>
+
+        <button id="submitBtn" onclick="checkAnswer()">
+            Check Answer
+        </button>
+
+        <p id="feedback"></p>
+
+        <button id="nextBtn" onclick="nextQuestion()" disabled>
+            Next Challenge
+        </button>
+
+    </div>
+
+    <h3 id="score">Score: 0 / 12</h3>
+
+    <a href="/" class="home">← Back to Home</a>
+
+</div>
+
+<script>
+
+const questions = [
+
+    {
+        level: "Level 1",
+        topic: "🐍 Python Fundamentals",
+        question: "What is the output of print(10 // 3)?",
+        options: ["3.33", "3", "1"],
+        answer: 1
+    },
+
+    {
+        level: "Level 1",
+        topic: "🐍 Python Fundamentals",
+        question: "Which data type is used to store multiple values in Python?",
+        options: ["List", "Integer", "Boolean"],
+        answer: 0
+    },
+
+    {
+        level: "Level 2",
+        topic: "🧠 Programming Logic",
+        question: "Which statement is used to execute code repeatedly?",
+        options: ["if", "for", "break"],
+        answer: 1
+    },
+
+    {
+        level: "Level 2",
+        topic: "🧠 Programming Logic",
+        question: "What is the output of 5 + 2 * 3?",
+        options: ["21", "11", "15"],
+        answer: 1
+    },
+
+    {
+        level: "Level 3",
+        topic: "🏗️ Object-Oriented Programming",
+        question: "Which concept allows a class to acquire properties from another class?",
+        options: ["Encapsulation", "Inheritance", "Abstraction"],
+        answer: 1
+    },
+
+    {
+        level: "Level 3",
+        topic: "🏗️ Object-Oriented Programming",
+        question: "Which method is commonly used as a constructor in Python?",
+        options: ["start()", "__init__()", "main()"],
+        answer: 1
+    },
+
+    {
+        level: "Level 4",
+        topic: "📚 Data Structures",
+        question: "Which data structure follows FIFO?",
+        options: ["Stack", "Queue", "Tree"],
+        answer: 1
+    },
+
+    {
+        level: "Level 4",
+        topic: "📚 Data Structures",
+        question: "Which data structure follows LIFO?",
+        options: ["Queue", "Array", "Stack"],
+        answer: 2
+    },
+
+    {
+        level: "Level 5",
+        topic: "🗄️ Database Management Systems",
+        question: "Which SQL command retrieves data from a table?",
+        options: ["SELECT", "DELETE", "UPDATE"],
+        answer: 0
+    },
+
+    {
+        level: "Level 5",
+        topic: "🗄️ Database Management Systems",
+        question: "Which key uniquely identifies each record in a table?",
+        options: ["Foreign Key", "Primary Key", "Candidate Value"],
+        answer: 1
+    },
+
+    {
+        level: "Level 6",
+        topic: "🌐 Networks and Operating Systems",
+        question: "Which protocol is commonly used to access web pages?",
+        options: ["HTTP", "FTP", "SMTP"],
+        answer: 0
+    },
+
+    {
+        level: "Level 6",
+        topic: "🌐 Networks and Operating Systems",
+        question: "Which component manages processes and memory?",
+        options: ["Compiler", "Operating System", "Browser"],
+        answer: 1
+    }
+
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+
+    answered = false;
+
+    let q = questions[current];
+
+    document.getElementById("levelTitle").innerText = q.level;
+    document.getElementById("topic").innerText = q.topic;
+    document.getElementById("question").innerText =
+        (current + 1) + ". " + q.question;
+
+    document.getElementById("feedback").innerText = "";
+
+    document.getElementById("submitBtn").disabled = false;
+    document.getElementById("nextBtn").disabled = true;
+
+    document.getElementById("nextBtn").innerText =
+        current === questions.length - 1
+        ? "Finish Game"
+        : "Next Challenge";
+
+    let options = "";
+
+    q.options.forEach((option, index) => {
+
+        options += `
+            <label>
+                <input type="radio" name="answer" value="${index}">
+                ${option}
+            </label>
+        `;
+
+    });
+
+    document.getElementById("options").innerHTML = options;
+
+    document.getElementById("progressBar").style.width =
+        (current / questions.length * 100) + "%";
+
+}
+
+function checkAnswer() {
+
+    if (answered) return;
+
+    let selected = document.querySelector(
+        'input[name="answer"]:checked'
+    );
+
+    let feedback = document.getElementById("feedback");
+
+    if (!selected) {
+        feedback.innerText = "Please select an answer!";
+        feedback.style.color = "red";
+        return;
+    }
+
+    answered = true;
+
+    let correct = questions[current].answer;
+
+    if (Number(selected.value) === correct) {
+
+        score++;
+
+        feedback.innerText = "🎉 Correct Answer! Excellent work!";
+        feedback.style.color = "green";
+
+    } else {
+
+        feedback.innerText =
+            "❌ Incorrect! Correct answer: " +
+            questions[current].options[correct];
+
+        feedback.style.color = "red";
+
+    }
+
+    document.getElementById("score").innerText =
+        "Score: " + score + " / 12";
+
+    document.getElementById("submitBtn").disabled = true;
+    document.getElementById("nextBtn").disabled = false;
+
+}
+
+function nextQuestion() {
+
+    if (!answered) return;
+
+    current++;
+
+    if (current < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        document.querySelector(".level").innerHTML = `
+            <h2 style="text-align:center;">🏆 Game Completed!</h2>
+            <h3 style="text-align:center;">
+                Your Final Score: ${score} / 12
+            </h3>
+            <p style="text-align:center;">
+                ${score === 12
+                    ? "🌟 Perfect Score! Amazing!"
+                    : "Great effort! Keep practising!"}
+            </p>
+            <button onclick="restartGame()">Play Again</button>
+        `;
+
+        document.getElementById("progressBar").style.width = "100%";
+
+    }
+
+}
+
+function restartGame() {
+
+    current = 0;
+    score = 0;
+
+    document.getElementById("score").innerText = "Score: 0 / 12";
+
+    document.querySelector(".level").innerHTML = `
+        <h2 id="topic"></h2>
+        <p class="question" id="question"></p>
+        <div id="options"></div>
+        <button id="submitBtn" onclick="checkAnswer()">Check Answer</button>
+        <p id="feedback"></p>
+        <button id="nextBtn" onclick="nextQuestion()" disabled>Next Challenge</button>
+    `;
+
+    showQuestion();
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
